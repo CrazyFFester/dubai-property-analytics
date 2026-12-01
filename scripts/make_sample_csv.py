@@ -6,7 +6,6 @@ from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
-
 src = Path(sys.argv[1])
 dst = Path("tests/fixtures/sample.csv")
 
