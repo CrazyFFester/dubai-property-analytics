@@ -1,6 +1,7 @@
 import re
 from datetime import datetime
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -12,7 +13,10 @@ from dubai_property_analytics.parsing import (
     _parse_decimal,
     check_header,
     parse_row,
+    parse_transactions,
 )
+
+FIXTURE = Path(__file__).parent / "fixtures" / "sample.csv"
 
 
 @pytest.fixture
@@ -194,3 +198,9 @@ class TestParseBool:
             ValueError, match=re.escape(f"expected {true!r} or {false!r}, got {raw!r}")
         ):
             _parse_bool(raw, true=true, false=false)
+
+
+class TestParseTransactions:
+    def test_sample(self) -> None:
+        with FIXTURE.open(encoding="utf-8-sig", newline="") as f:
+            assert len(parse_transactions(f)) == 7
