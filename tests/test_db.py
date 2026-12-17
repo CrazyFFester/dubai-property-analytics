@@ -1,6 +1,12 @@
+from pathlib import Path
+
 import pytest
 
-from dubai_property_analytics.db import conn_params, connect
+from dubai_property_analytics.db import conn_params, connect, load_transactions
+from dubai_property_analytics.parsing import parse_transactions
+
+FIXTURE = Path(__file__).parent / "fixtures" / "sample.csv"
+SCHEMA = Path(__file__).parents[1] / "sql" / "schema.sql"
 
 
 def test_conn_params_reads_env(monkeypatch) -> None:
@@ -19,3 +25,14 @@ def test_conn_params_reads_env(monkeypatch) -> None:
 def test_select_one() -> None:
     with connect() as conn:
         assert conn.execute("SELECT 1").fetchone() == (1,)
+
+
+@pytest.mark.integration
+def test_load_transactions() -> None:
+    with FIXTURE.open(encoding="utf-8-sig", newline="") as f:
+        txs = parse_transactions(f)
+
+    with connect() as conn:
+        conn.execute(SCHEMA.read_text())
+        assert load_transactions(conn, txs) == 7
+        conn.rollback()
