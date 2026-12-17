@@ -1,6 +1,7 @@
 import os
 from collections.abc import Iterable
 from dataclasses import astuple, fields
+from pathlib import Path
 
 import psycopg
 
@@ -10,6 +11,7 @@ _PLACEHOLDERS: str = ", ".join(["%s"] * len(fields(Transaction)))
 INSERT_SQL = (
     f"INSERT INTO transactions VALUES ({_PLACEHOLDERS}) ON CONFLICT (transaction_number) DO NOTHING"
 )
+SCHEMA_PATH = Path(__file__).parents[2] / "sql" / "schema.sql"
 
 
 def conn_params() -> dict[str, str]:
@@ -24,6 +26,10 @@ def conn_params() -> dict[str, str]:
 
 def connect() -> psycopg.Connection:
     return psycopg.connect(**conn_params())
+
+
+def create_schema(conn: psycopg.Connection) -> None:
+    conn.execute(SCHEMA_PATH.read_text())
 
 
 def load_transactions(conn: psycopg.Connection, txs: Iterable[Transaction]) -> int:

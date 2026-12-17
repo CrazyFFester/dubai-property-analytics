@@ -2,11 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from dubai_property_analytics.db import conn_params, connect, load_transactions
+from dubai_property_analytics.db import conn_params, connect, create_schema, load_transactions
 from dubai_property_analytics.parsing import parse_transactions
 
 FIXTURE = Path(__file__).parent / "fixtures" / "sample.csv"
-SCHEMA = Path(__file__).parents[1] / "sql" / "schema.sql"
 
 
 def test_conn_params_reads_env(monkeypatch) -> None:
@@ -33,6 +32,6 @@ def test_load_transactions() -> None:
         txs = parse_transactions(f)
 
     with connect() as conn:
-        conn.execute(SCHEMA.read_text())
+        create_schema(conn)
         assert load_transactions(conn, txs) == 7
         conn.rollback()
