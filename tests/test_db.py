@@ -33,5 +33,6 @@ def test_load_transactions() -> None:
 
     with connect() as conn:
         create_schema(conn)
+        conn.execute("TRUNCATE transactions")
         assert load_transactions(conn, txs) == 7
         conn.rollback()
