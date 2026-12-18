@@ -41,6 +41,8 @@ Sales only (`Sale`, `Sell - Pre registration`, `Delayed Sell`), medians to resis
 | Palm Jabal Ali | Palm Jebel Ali | 44 | 31,092 |
 | BURJ KHALIFA | Downtown Dubai | 167 | 29,476 |
 
+![Top-10 areas by median AED per sqm](docs/images/top_areas_price_per_sqm.png)
+
 Waterfront and master-planned areas lead. DLD uses official area names
 (e.g. Dubai Marina is `Marsa Dubai`, Downtown is `BURJ KHALIFA`).
 
