@@ -1,5 +1,7 @@
 # Dubai Property Analytics
 
+![CI](https://github.com/CrazyFFester/dubai-property-analytics/actions/workflows/ci.yml/badge.svg)
+
 ETL pipeline that ingests Dubai Land Department (DLD) transaction exports into PostgreSQL
 with validation and deduplication, plus SQL analytics on Dubai property prices.
 
