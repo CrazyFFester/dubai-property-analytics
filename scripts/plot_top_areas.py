@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import StrMethodFormatter
 
 from dubai_property_analytics.db import connect
 
@@ -21,6 +22,7 @@ def main() -> None:
 
     ax.invert_yaxis()
     ax.set_xlabel("Median sale price, AED per sqm")
+    ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
     ax.set_title("Top-10 Dubai areas by median sale price per sqm, Oct 2026")
     ax.bar_label(bars, labels=[f"n={d}" for d in deals], padding=3)
     ax.margins(x=0.08)
