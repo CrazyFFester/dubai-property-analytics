@@ -30,16 +30,16 @@ Sales only (`Sale`, `Sell - Pre registration`, `Delayed Sell`), medians to resis
 
 | Area (DLD name) | Known as | Deals | Median AED / sqm |
 |---|---|---:|---:|
-| TECOM SITE A | | 35 | 41,123 |
-| BUSINESS PARK | | 130 | 37,220 |
-| PALM JUMEIRAH | Palm Jumeirah | 97 | 36,983 |
-| DUBAI MARITIME CITY | Dubai Maritime City | 117 | 34,549 |
+| Tecom Site A | | 35 | 41,123 |
+| Palm Jumeirah | Palm Jumeirah | 98 | 37,389 |
+| Business Park | | 130 | 37,220 |
+| Dubai Maritime City | Dubai Maritime City | 117 | 34,549 |
 | Saih Shuaib 1 | | 36 | 33,254 |
 | Al Wasl | Al Wasl | 41 | 33,028 |
 | Madinat Dubai Almelaheyah | Mina Rashid | 107 | 31,592 |
-| DMCC-EZ2 | JLT / Uptown Dubai | 101 | 31,108 |
+| Dmcc-Ez2 | JLT / Uptown Dubai | 101 | 31,108 |
 | Palm Jabal Ali | Palm Jebel Ali | 44 | 31,092 |
-| BURJ KHALIFA | Downtown Dubai | 167 | 29,476 |
+| Burj Khalifa | Downtown Dubai | 167 | 29,476 |
 
 ![Top-10 areas by median AED per sqm](docs/images/top_areas_price_per_sqm.png)
 
@@ -90,6 +90,8 @@ Re-running the load is safe: already loaded transactions are skipped (`loaded 0`
 - One month of data (October 2026); no trends yet.
 - Only three sale procedures; developer registrations and lease-to-own are excluded.
 - Query 01 mixes apartments, villas and land in one median per area.
+- The top area, Tecom Site A, rests on only 35 deals (cutoff is 30), so its median is noisy.
+- DLD spells some area names in mixed case (BUSINESS BAY / Business Bay); query 01 merges them with `initcap`.
 - Area names are DLD's official names, not the marketing names buyers use.
 
 ## Layout
