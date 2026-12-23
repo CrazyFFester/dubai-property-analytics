@@ -69,6 +69,10 @@ Off-plan flats cost **28% more per sqm** than ready ones. The median ticket is a
 but only 21% of ready ones, and they pull the off-plan median down. With the same number of rooms,
 off-plan is more expensive both per flat and per sqm, except for 3 B/R.
 
+The premium also holds within areas: off-plan flats cost more per sqm in 13 of the 14 areas
+with ≥ 30 deals on each side (median ratio ~1.34; the exception is Meydan One), so location alone
+does not explain it. Query: [`04_offplan_premium_by_area.sql`](sql/queries/04_offplan_premium_by_area.sql).
+
 ## Setup
 ```sh
 cp .env.example .env                           # set POSTGRES_PASSWORD
