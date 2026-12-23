@@ -7,7 +7,6 @@ Deferred until after MVP / EDA. Newest findings on top.
 - [ ] **Map DLD area names to marketing names** (`Marsa Dubai` → Dubai Marina, `Burj Khalifa` → Downtown Dubai, `DMCC-EZ2` → JLT / Uptown). Small mapping table joined in queries and charts.
 - [ ] **Split query 01 medians by `property_type`**: units, buildings and land are mixed in one median per area.
 - [ ] **Include other DLD procedures** (developer registrations, lease-to-own): decide which count as market sales.
-- [ ] **Make `usage` optional**: newer DLD exports have `USAGE_EN` empty in every row. `usage: str | None` via `_none_if_empty`, drop `NOT NULL` in `sql/schema.sql`.
 
 ## Code / tests
 - [ ] **`main(argv: list[str] | None = None)`** so the CLI can be called from a test.
