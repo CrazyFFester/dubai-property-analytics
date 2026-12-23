@@ -35,7 +35,7 @@ class Transaction:
     procedure: str
     is_offplan: bool
     is_freehold: bool
-    usage: str
+    usage: str | None
     area_name: str
     property_type: str
     property_subtype: str | None
@@ -59,7 +59,7 @@ def parse_row(row: Mapping[str, str | None]) -> Transaction:
         procedure=_field(row, Column.PROCEDURE_EN, _require_str),
         is_offplan=_field(row, Column.IS_OFFPLAN_EN, _parse_offplan),
         is_freehold=_field(row, Column.IS_FREE_HOLD_EN, _parse_freehold),
-        usage=_field(row, Column.USAGE_EN, _require_str),
+        usage=_field(row, Column.USAGE_EN, _none_if_empty),
         area_name=_field(row, Column.AREA_EN, _require_str),
         property_type=_field(row, Column.PROP_TYPE_EN, _require_str),
         property_subtype=_field(row, Column.PROP_SB_TYPE_EN, _none_if_empty),

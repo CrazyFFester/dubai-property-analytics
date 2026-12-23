@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS transactions(
   procedure           TEXT      NOT NULL,
   is_offplan          BOOLEAN   NOT NULL,
   is_freehold         BOOLEAN   NOT NULL,
-  usage               TEXT      NOT NULL,
+  usage               TEXT,
   area_name           TEXT      NOT NULL,
   property_type       TEXT      NOT NULL,
   property_subtype    TEXT,

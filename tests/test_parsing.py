@@ -79,6 +79,7 @@ class TestParseRow:
             (Column.ROOMS_EN, "rooms"),
             (Column.PROJECT_EN, "project"),
             (Column.MASTER_PROJECT_EN, "master_project"),
+            (Column.USAGE_EN, "usage"),
         ],
     )
     def test_optional_empty_is_none(
@@ -95,7 +96,6 @@ class TestParseRow:
         [
             Column.TRANSACTION_NUMBER,
             Column.PROCEDURE_EN,
-            Column.USAGE_EN,
             Column.AREA_EN,
             Column.PROP_TYPE_EN,
         ],
