@@ -8,8 +8,10 @@ import psycopg
 from dubai_property_analytics.parsing import Transaction
 
 _PLACEHOLDERS: str = ", ".join(["%s"] * len(fields(Transaction)))
+_COLUMNS: str = ", ".join(f.name for f in fields(Transaction))
 INSERT_SQL = (
-    f"INSERT INTO transactions VALUES ({_PLACEHOLDERS}) ON CONFLICT (transaction_number) DO NOTHING"
+    f"INSERT INTO transactions ({_COLUMNS}) VALUES ({_PLACEHOLDERS}) "
+    "ON CONFLICT (transaction_number) DO NOTHING"
 )
 SCHEMA_PATH = Path(__file__).parents[2] / "sql" / "schema.sql"
 
