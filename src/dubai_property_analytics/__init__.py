@@ -15,6 +15,9 @@ def main() -> None:
     with path.open(encoding="utf-8-sig", newline="") as f:
         txs = parse_transactions(f)
 
+    if not txs:
+        sys.exit(f"no valid transactions in {path}")
+
     with connect() as conn:
         create_schema(conn)
         n: int = load_transactions(conn, txs)
