@@ -47,19 +47,27 @@ Waterfront and master-planned areas lead. DLD uses official area names
 (e.g. Dubai Marina is `Marsa Dubai`, Downtown is `BURJ KHALIFA`).
 
 ### Off-plan vs ready
-[`sql/queries/02_offplan_vs_ready.sql`](sql/queries/02_offplan_vs_ready.sql), groups with ≥ 30 deals.
+[`sql/queries/02_offplan_vs_ready.sql`](sql/queries/02_offplan_vs_ready.sql), groups with ≥ 30 deals. Each cell is ready / off-plan.
 
-| Property type | Off-plan | Deals | Median price, AED | Median AED / sqm |
-|---|:---:|---:|---:|---:|
-| Building | no | 297 | 3,500,000 | 17,249 |
-| Building | yes | 555 | 4,010,419 | 22,193 |
-| Land | no | 1,426 | 4,214,714 | 10,167 |
-| Unit | no | 3,153 | 1,200,000 | 15,345 |
-| Unit | yes | 6,060 | 1,197,306 | 19,431 |
+| Subtype | Deals | Median price, AED | Median sqm | Median AED / sqm | Δ AED / sqm |
+|---|---:|---:|---:|---:|---:|
+| Flat | 2,866 / 5,605 | 1,180,000 / 1,156,200 | 81 / 67 | 14,925 / 19,039 | +28% |
+| Office | 132 / 287 | 2,237,500 / 1,981,512 | 111 / 84 | 21,665 / 24,021 | +11% |
+| Villa | 297 / 555 | 3,500,000 / 4,010,419 | 197 / 182 | 17,249 / 22,193 | +29% |
 
-Off-plan apartments sell at the same median ticket as ready ones (~1.2M AED) but cost
-**~27% more per sqm**: buyers trade space for a new building and a payment plan.
-Off-plan makes up two thirds of apartment sales.
+Flats by rooms: [`sql/queries/03_offplan_flats_by_rooms.sql`](sql/queries/03_offplan_flats_by_rooms.sql).
+
+| Rooms | Deals | Median price, AED | Median sqm | Median AED / sqm | Δ AED / sqm |
+|---|---:|---:|---:|---:|---:|
+| Studio | 588 / 1,966 | 554,849 / 701,504 | 41 / 36 | 14,379 / 19,224 | +34% |
+| 1 B/R | 1,242 / 2,295 | 1,034,188 / 1,216,320 | 75 / 69 | 14,332 / 17,942 | +25% |
+| 2 B/R | 778 / 1,107 | 1,850,000 / 2,262,439 | 119 / 112 | 15,703 / 20,774 | +32% |
+| 3 B/R | 218 / 212 | 3,775,000 / 3,644,312 | 176 / 169 | 20,381 / 19,564 | −4% |
+
+Off-plan flats cost **28% more per sqm** than ready ones. The median ticket is almost the same
+(1,156,200 vs 1,180,000 AED, −2%) because the mix differs: studios are 35% of off-plan flat sales
+but only 21% of ready ones, and they pull the off-plan median down. With the same number of rooms,
+off-plan is more expensive both per flat and per sqm, except for 3 B/R.
 
 ## Setup
 ```sh
@@ -82,7 +90,7 @@ Re-running the load is safe: already loaded transactions are skipped (`loaded 0`
 
 ## Data conventions
 - money as `Decimal` in AED, areas in square meters (`_sqm` suffix)
-- empty, whitespace-only or `NA` optional fields become `None`
+- empty or whitespace-only optional fields become `None`; for `rooms`, `NA` does too
 - invalid values raise `ValueError`; the row is logged and skipped
 - duplicate transaction numbers: identical rows are dropped, conflicting ones keep the first and log a warning
 
