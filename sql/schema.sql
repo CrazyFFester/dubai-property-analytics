@@ -14,3 +14,16 @@ CREATE TABLE IF NOT EXISTS transactions(
   project             TEXT,
   master_project      TEXT
 );
+
+CREATE OR REPLACE VIEW sales AS SELECT
+  instance_date,
+  upper(area_name) AS area_name,
+  property_type,
+  property_subtype,
+  is_offplan,
+  rooms,
+  actual_area_sqm,
+  value_aed::float8 AS price,
+  (value_aed / NULLIF(actual_area_sqm, 0))::float8 AS ppsqm
+FROM transactions
+WHERE procedure IN ('Sale', 'Sell - Pre registration', 'Delayed Sell');
