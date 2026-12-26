@@ -133,7 +133,7 @@ uv run --env-file .env pytest -m integration   # needs running Postgres
   - [x] Bulk CSV parsing with header check, dedup and bad-row logging
   - [x] Schema + idempotent loading into PostgreSQL
   - [x] SQL analytics: price per sqm by area, off-plan vs ready
-- [ ] EDA
+- [x] EDA
 - [ ] Price modeling (baseline regression)
 - [ ] API
 - [ ] LLM assistant (text-to-SQL over the transactions data)
