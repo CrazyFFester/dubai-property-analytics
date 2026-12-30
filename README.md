@@ -115,6 +115,7 @@ src/dubai_property_analytics/
 sql/
   schema.sql   transactions table
   queries/     analytics queries
+notebooks/     EDA and price baseline
 tests/         unit tests + integration tests against Postgres
 data/raw/      raw DLD exports (gitignored)
 ```
@@ -134,6 +135,7 @@ uv run --env-file .env pytest -m integration   # needs running Postgres
   - [x] Schema + idempotent loading into PostgreSQL
   - [x] SQL analytics: price per sqm by area, off-plan vs ready
 - [x] EDA
-- [ ] Price modeling (baseline regression)
+- [x] Price baseline: linear regression, 9.5% median error vs 44.5% for a constant median ([notebook](notebooks/02_baseline.ipynb))
+- [ ] Price model on several months, split by time
 - [ ] API
 - [ ] LLM assistant (text-to-SQL over the transactions data)
