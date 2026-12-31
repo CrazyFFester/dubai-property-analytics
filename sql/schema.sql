@@ -24,6 +24,8 @@ CREATE OR REPLACE VIEW sales AS SELECT
   rooms,
   actual_area_sqm,
   value_aed::float8 AS price,
-  (value_aed / NULLIF(actual_area_sqm, 0))::float8 AS ppsqm
+  (value_aed / NULLIF(actual_area_sqm, 0))::float8 AS ppsqm,
+  project,
+  is_freehold
 FROM transactions
 WHERE procedure IN ('Sale', 'Sell - Pre registration', 'Delayed Sell');
