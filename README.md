@@ -19,7 +19,8 @@ data/raw/*.csv  (DLD export: UTF-8 BOM, multiline quoted fields)
                           dedup by transaction number, bad rows logged and skipped
        └─ load_transactions   executemany INSERT … ON CONFLICT DO NOTHING (idempotent)
             └─ PostgreSQL `transactions`
-                 └─ sql/queries/*.sql   analytics
+                 └─ `sales` view sale procedures only, normalized areas, price per sqm
+                      └─ sql/queries/*.sql   analytics
 ```
 
 ## Results (October 2026)
@@ -112,7 +113,7 @@ src/dubai_property_analytics/
   parsing.py   Transaction dataclass, header check, row parsing, dedup
   db.py        connection from env, create_schema, load_transactions
 sql/
-  schema.sql   transactions table
+  schema.sql   transactions table, sales view
   queries/     analytics queries
 notebooks/     EDA and price baseline
 tests/         unit tests + integration tests against Postgres
