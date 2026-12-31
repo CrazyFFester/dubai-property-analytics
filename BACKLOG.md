@@ -3,7 +3,7 @@
 Deferred until after MVP / EDA. Newest findings on top.
 
 ## Data / SQL
-- [ ] **Map DLD area names to marketing names** (`Marsa Dubai` → Dubai Marina, `Burj Khalifa` → Downtown Dubai, `DMCC-EZ2` → JLT / Uptown). Small mapping table joined in queries and charts.
+- [ ] **Split mixed DLD areas by project** (`Marsa Dubai` = Dubai Harbour + Bluewaters + JBR, `DMCC-EZ2` = Sobha Central): `area_aliases` maps whole areas only.
 - [ ] **Include other DLD procedures** (developer registrations, lease-to-own): decide which count as market sales.
 
 ## Code / tests

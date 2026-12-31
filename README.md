@@ -36,7 +36,7 @@ Sales only (`Sale`, `Sell - Pre registration`, `Delayed Sell`), medians to resis
 | Dubai Maritime City | Dubai Maritime City | 114 | 34,487 |
 | Al Wasl | Al Wasl | 36 | 33,311 |
 | Madinat Dubai Almelaheyah | Mina Rashid | 107 | 31,592 |
-| DMCC-EZ2 | JLT / Uptown Dubai | 100 | 31,135 |
+| DMCC-EZ2 | Sobha Central | 100 | 31,135 |
 | Al Thanyah Fifth | JLT / Jumeirah Islands | 35 | 29,024 |
 | Burj Khalifa | Downtown Dubai | 144 | 28,642 |
 | Bukadra | Sobha Hartland 2 | 51 | 27,986 |
@@ -45,7 +45,7 @@ Sales only (`Sale`, `Sell - Pre registration`, `Delayed Sell`), medians to resis
 ![Top-10 areas by median AED per sqm](docs/images/top_areas_price_per_sqm.png)
 
 Waterfront and master-planned areas lead. DLD uses official area names
-(e.g. Dubai Marina is `Marsa Dubai`, Downtown is `BURJ KHALIFA`).
+(e.g. Downtown is `BURJ KHALIFA`).
 
 ### Off-plan vs ready
 [`sql/queries/02_offplan_vs_ready.sql`](sql/queries/02_offplan_vs_ready.sql), groups with ≥ 30 deals. Each cell is ready / off-plan.
@@ -104,7 +104,7 @@ Re-running the load is safe: already loaded transactions are skipped (`loaded 0`
 - Only three sale procedures; developer registrations and lease-to-own are excluded.
 - Some top-10 medians rest on few deals (Al Thanyah Fifth 35, Al Wasl 36; cutoff is 30), so they are noisy.
 - DLD spells some area names in mixed case (BUSINESS BAY / Business Bay); the `sales` view merges them with `upper`.
-- Area names are DLD's official names, not the marketing names buyers use.
+- `area_label` in the `sales` view gives marketing names for 7 areas; the queries above still group by DLD names.
 
 ## Layout
 ```
@@ -113,7 +113,7 @@ src/dubai_property_analytics/
   parsing.py   Transaction dataclass, header check, row parsing, dedup
   db.py        connection from env, create_schema, load_transactions
 sql/
-  schema.sql   transactions table, sales view
+  schema.sql   transactions and area_aliases tables, sales view
   queries/     analytics queries
 notebooks/     EDA and price baseline
 tests/         unit tests + integration tests against Postgres
