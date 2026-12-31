@@ -21,11 +21,11 @@ def main() -> None:
     bars = ax.barh(areas, medians)
 
     ax.invert_yaxis()
-    ax.set_xlabel("Median sale price, AED per sqm")
+    ax.set_xlabel("Median flat price, AED per sqm")
     ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
-    ax.set_title("Top-10 Dubai areas by median sale price per sqm, Oct 2026")
+    ax.set_title("Top-10 Dubai areas by median flat price per sqm, Oct 2026")
     ax.bar_label(bars, labels=[f"n={d}" for d in deals], padding=3)
-    ax.margins(x=0.08)
+    ax.margins(x=0.12)
 
     out = ROOT / "docs/images/top_areas_price_per_sqm.png"
     out.parent.mkdir(parents=True, exist_ok=True)

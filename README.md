@@ -25,21 +25,21 @@ data/raw/*.csv  (DLD export: UTF-8 BOM, multiline quoted fields)
 ## Results (October 2026)
 Sales only (`Sale`, `Sell - Pre registration`, `Delayed Sell`), medians to resist outliers.
 
-### Top-10 areas by median price per sqm
-[`sql/queries/01_top_areas_price_per_sqm.sql`](sql/queries/01_top_areas_price_per_sqm.sql), areas with ≥ 30 deals.
+### Top-10 areas by median flat price per sqm
+[`sql/queries/01_top_areas_price_per_sqm.sql`](sql/queries/01_top_areas_price_per_sqm.sql), flats only, areas with ≥ 30 deals.
 
 | Area (DLD name) | Known as | Deals | Median AED / sqm |
 |---|---|---:|---:|
-| Tecom Site A | | 35 | 41,123 |
-| Palm Jumeirah | Palm Jumeirah | 98 | 37,389 |
-| Business Park | | 130 | 37,220 |
-| Dubai Maritime City | Dubai Maritime City | 117 | 34,549 |
-| Saih Shuaib 1 | | 36 | 33,254 |
-| Al Wasl | Al Wasl | 41 | 33,028 |
+| Business Park | | 127 | 37,129 |
+| Palm Jumeirah | Palm Jumeirah | 85 | 35,730 |
+| Dubai Maritime City | Dubai Maritime City | 114 | 34,487 |
+| Al Wasl | Al Wasl | 36 | 33,311 |
 | Madinat Dubai Almelaheyah | Mina Rashid | 107 | 31,592 |
-| Dmcc-Ez2 | JLT / Uptown Dubai | 101 | 31,108 |
-| Palm Jabal Ali | Palm Jebel Ali | 44 | 31,092 |
-| Burj Khalifa | Downtown Dubai | 167 | 29,476 |
+| DMCC-EZ2 | JLT / Uptown Dubai | 100 | 31,135 |
+| Al Thanyah Fifth | JLT / Jumeirah Islands | 35 | 29,024 |
+| Burj Khalifa | Downtown Dubai | 144 | 28,642 |
+| Bukadra | Sobha Hartland 2 | 51 | 27,986 |
+| Al Khairan First | Dubai Creek Harbour | 133 | 27,248 |
 
 ![Top-10 areas by median AED per sqm](docs/images/top_areas_price_per_sqm.png)
 
@@ -101,9 +101,8 @@ Re-running the load is safe: already loaded transactions are skipped (`loaded 0`
 ## Limitations
 - One month of data (October 2026); no trends yet.
 - Only three sale procedures; developer registrations and lease-to-own are excluded.
-- Query 01 mixes apartments, villas and land in one median per area.
-- The top area, Tecom Site A, rests on only 35 deals (cutoff is 30), so its median is noisy.
-- DLD spells some area names in mixed case (BUSINESS BAY / Business Bay); query 01 merges them with `initcap`.
+- Some top-10 medians rest on few deals (Al Thanyah Fifth 35, Al Wasl 36; cutoff is 30), so they are noisy.
+- DLD spells some area names in mixed case (BUSINESS BAY / Business Bay); the `sales` view merges them with `upper`.
 - Area names are DLD's official names, not the marketing names buyers use.
 
 ## Layout
